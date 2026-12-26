@@ -1,0 +1,30 @@
+{
+  "title": "Moonlit Aria (Legato Demo)",
+  "bpm": 92,
+  "events": [
+    { "lyric": "Soft",   "vowel": "o",  "note": "E4",  "dur": 1.0 },
+    { "lyric": "moon-",  "vowel": "u",  "note": "G#4", "dur": 0.75 },
+    { "lyric": "light",  "vowel": "a",  "note": "B4",  "dur": 1.25 },
+    { "lyric": "falls",  "vowel": "o",  "note": "A4",  "dur": 0.75 },
+    { "lyric": "through","vowel": "u",  "note": "G#4", "dur": 0.75 },
+    { "lyric": "si-",    "vowel": "a",  "note": "F#4", "dur": 0.75 },
+    { "lyric": "lent",   "vowel": "e",  "note": "E4",  "dur": 1.5 },
+    { "lyric": "When",   "vowel": "e",  "note": "C#4", "dur": 0.75 },
+    { "lyric": "sha-",   "vowel": "ae", "note": "E4",  "dur": 0.75 },
+    { "lyric": "dows",   "vowel": "o",  "note": "G#4", "dur": 1.0 },
+    { "lyric": "breathe","vowel": "i",  "note": "B4",  "dur": 1.25 },
+    { "lyric": "and",    "vowel": "ae", "note": "A4",  "dur": 0.5 },
+    { "lyric": "drift",  "vowel": "i",  "note": "F#4", "dur": 0.75 },
+    { "lyric": "a-",     "vowel": "uh", "note": "G#4", "dur": 0.5 },
+    { "lyric": "way",    "vowel": "e",  "note": "E4",  "dur": 2.0 },
+    { "lyric": "Hear",   "vowel": "i",  "note": "B4",  "dur": 1.0 },
+    { "lyric": "our",    "vowel": "er", "note": "A4",  "dur": 0.75 },
+    { "lyric": "voi-",   "vowel": "o",  "note": "G#4", "dur": 0.75 },
+    { "lyric": "ces",    "vowel": "e",  "note": "F#4", "dur": 0.75 },
+    { "lyric": "rise",   "vowel": "a",  "note": "B4",  "dur": 1.5 },
+    { "lyric": "ton-",   "vowel": "uh", "note": "A4",  "dur": 0.5 },
+    { "lyric": "ight",   "vowel": "a",  "note": "G#4", "dur": 1.0 },
+    { "lyric": "oh",     "vowel": "o",  "note": "F#4", "dur": 0.75 },
+    { "lyric": "ah",     "vowel": "a",  "note": "E4",  "dur": 2.0 }
+  ]
+}

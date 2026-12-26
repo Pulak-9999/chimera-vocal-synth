@@ -1,0 +1,24 @@
+{
+  "title": "Get Lucky (Chorus Demo)",
+  "bpm": 116,
+  "events": [
+    { "lyric": "We've", "vowel": "i", "note": "B3",  "dur": 0.5 },
+    { "lyric": "come",  "vowel": "a", "note": "D4",  "dur": 0.5 },
+    { "lyric": "too",   "vowel": "u", "note": "F#4", "dur": 0.5 },
+    { "lyric": "far",   "vowel": "a", "note": "E4",  "dur": 1.0 },
+    { "lyric": "to",    "vowel": "u", "note": "D4",  "dur": 0.5 },
+    { "lyric": "give",  "vowel": "i", "note": "E4",  "dur": 0.5 },
+    { "lyric": "up",    "vowel": "a", "note": "F#4", "dur": 0.5 },
+    { "lyric": "who",   "vowel": "u", "note": "A4",  "dur": 0.5 },
+    { "lyric": "we",    "vowel": "i", "note": "F#4", "dur": 0.5 },
+    { "lyric": "are",   "vowel": "a", "note": "E4",  "dur": 1.0 },
+    { "lyric": "We're", "vowel": "e", "note": "B3",  "dur": 0.5 },
+    { "lyric": "up",    "vowel": "a", "note": "D4",  "dur": 0.5 },
+    { "lyric": "all",   "vowel": "o", "note": "F#4", "dur": 0.5 },
+    { "lyric": "night", "vowel": "a", "note": "E4",  "dur": 0.75 },
+    { "lyric": "to",    "vowel": "u", "note": "D4",  "dur": 0.5 },
+    { "lyric": "get",   "vowel": "e", "note": "E4",  "dur": 0.5 },
+    { "lyric": "luck-", "vowel": "a", "note": "F#4", "dur": 0.5 },
+    { "lyric": "y",     "vowel": "i", "note": "E4",  "dur": 1.25 }
+  ]
+}

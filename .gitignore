@@ -1,0 +1,15 @@
+# Python environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp

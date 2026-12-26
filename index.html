@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chimera Studio — Articulatory Vocal Synth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chassis">
+    <!-- Top Hardware Transport Bar -->
+    <header class="transport">
+      <div class="brand">
+        <span id="status-led" class="led"></span>
+        <span class="logo-text">CHIMERA</span>
+        <span class="sub-tag">STUDIO v3.0</span>
+      </div>
+
+      <div class="transport-group">
+        <select id="song-select" title="Choose Song">
+          <option value="songs/get-lucky.json">Get Lucky — Chorus</option>
+          <option value="songs/moonlit-aria.json">Moonlit Aria — Legato Demo</option>
+          <option value="songs/simple-scale.json">Vocal Warmup Scale</option>
+        </select>
+
+        <label class="hw-btn" title="Load a Chimera song JSON file">
+          + SONG JSON
+          <input type="file" id="json-upload" accept=".json" hidden />
+        </label>
+
+        <label class="hw-btn" title="Load an MP3/WAV instrumental to play in sync">
+          + BACKING TRACK
+          <input type="file" id="audio-upload" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div class="transport-group">
+        <button id="play-btn" class="hw-btn play" title="Play or pause song">▶ PLAY</button>
+        <button id="stop-btn" class="hw-btn" title="Stop and reset to start">■ STOP</button>
+        <button id="loop-btn" class="hw-btn toggle" title="Toggle song looping">↻ LOOP</button>
+        <div class="telemetry">
+          <span id="status-text">READY</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Deck -->
+    <main class="deck">
+      <!-- Left: Interactive Anatomical Vocal Tract -->
+      <section class="module tract-module">
+        <div class="mod-bar">
+          <span>VOCAL TRACT // SAGITTAL</span>
+          <span class="bar-right">
+            <span class="hint-tag">DRAG TO SCULPT</span>
+            <span id="active-phoneme" class="pill">—</span>
+          </span>
+        </div>
+        <div class="canvas-wrap tract-wrap">
+          <canvas id="tract-canvas" width="460" height="440"></canvas>
+        </div>
+        <div class="tract-stats">
+          <div><label>JAW</label><span id="stat-jaw">0%</span></div>
+          <div><label>LIPS</label><span id="stat-lip">0%</span></div>
+          <div><label>TONGUE X</label><span id="stat-tx">0%</span></div>
+          <div><label>TONGUE Y</label><span id="stat-ty">0%</span></div>
+          <div><label>VELUM</label><span id="stat-velum">0%</span></div>
+        </div>
+        <div class="profile-row" role="group" aria-label="Voice profile">
+          <span class="mini-label">VOICE</span>
+          <button class="p-chip" data-profile="soprano">SOP</button>
+          <button class="p-chip active" data-profile="alto">ALTO</button>
+          <button class="p-chip" data-profile="tenor">TEN</button>
+          <button class="p-chip" data-profile="bass">BASS</button>
+          <button class="p-chip" data-profile="choir">CHOIR</button>
+        </div>
+      </section>
+
+      <!-- Right: Lyrics, Pitch Roll, Spectrum, Controls -->
+      <section class="right-deck">
+        <div class="module lyrics-module">
+          <div class="mod-bar">
+            <span>LYRICS // CLICK SYLLABLE TO JUMP</span>
+            <span class="bar-right">
+              <span class="mono" id="track-name">No backing track</span>
+              <button id="compose-toggle" class="mini-btn" title="Quickly type lyrics to sing">+ COMPOSE</button>
+            </span>
+          </div>
+          <div class="song-progress"><div id="song-progress-fill"></div></div>
+          <div id="lyrics-strip" class="lyrics-strip"></div>
+          <div id="compose-drawer" class="compose-drawer" hidden>
+            <input
+              type="text"
+              id="compose-input"
+              placeholder="Type syllables separated by spaces, e.g. We rise in ne-on light"
+              spellcheck="false"
+            />
+            <button id="compose-apply" class="hw-btn play">SING IT</button>
+          </div>
+        </div>
+
+        <div class="module pitch-module">
+          <div class="mod-bar">
+            <span>PITCH ROLL // LIVE CONTOUR &amp; PREVIEW</span>
+            <span id="note-readout" class="mono">NOTE: — | 0 Hz</span>
+          </div>
+          <canvas id="pitch-canvas" width="660" height="128"></canvas>
+        </div>
+
+        <div class="module spectrum-module">
+          <div class="mod-bar">
+            <span>SPECTRUM // LOG FORMANT ANALYZER</span>
+            <span id="formant-readout" class="mono">F1: — | F2: — | F3: — | F4: —</span>
+          </div>
+          <canvas id="spectrum-canvas" width="660" height="132"></canvas>
+        </div>
+
+        <div class="module controls-module">
+          <div class="mod-bar">
+            <span>VOCAL ENGINE</span>
+            <span class="bar-right">
+              <button id="legato-btn" class="mini-btn active" title="Smooth pitch and formant morphing between syllables">LEGATO</button>
+              <button id="consonant-btn" class="mini-btn active" title="Synthesize consonant bursts from lyrics">CONSONANTS</button>
+              <span class="mono hint-desktop">SPACE = STEP</span>
+            </span>
+          </div>
+          <div class="knob-row">
+            <div class="slider-group">
+              <label>VIBRATO <span id="val-vib">45%</span></label>
+              <input type="range" id="vib-slider" min="0" max="100" value="45" />
+            </div>
+            <div class="slider-group">
+              <label>GLIDE <span id="val-glide">65ms</span></label>
+              <input type="range" id="glide-slider" min="10" max="260" value="65" />
+            </div>
+            <div class="slider-group">
+              <label>BREATH <span id="val-breath">18%</span></label>
+              <input type="range" id="breath-slider" min="0" max="100" value="18" />
+            </div>
+            <div class="slider-group">
+              <label>FORMANT <span id="val-formant">0%</span></label>
+              <input type="range" id="formant-slider" min="-30" max="30" value="0" />
+            </div>
+            <div class="slider-group">
+              <label>REVERB <span id="val-rev">35%</span></label>
+              <input type="range" id="rev-slider" min="0" max="100" value="35" />
+            </div>
+            <div class="slider-group">
+              <label>TEMPO <span id="val-tempo">100%</span></label>
+              <input type="range" id="tempo-slider" min="50" max="160" value="100" />
+            </div>
+            <div class="slider-group">
+              <label>VOCAL VOL <span id="val-vvol">82%</span></label>
+              <input type="range" id="vvol-slider" min="0" max="100" value="82" />
+            </div>
+            <div class="slider-group">
+              <label>TRACK VOL <span id="val-tvol">70%</span></label>
+              <input type="range" id="tvol-slider" min="0" max="100" value="70" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom: Playable 2-Octave Chromatic Piano Keyboard -->
+    <section class="module piano-module">
+      <div class="mod-bar">
+        <span>KEYBOARD // DRAG FOR GLISSANDO &nbsp;|&nbsp; KEYS: A W S E D F T G Y H U J K O L &nbsp;|&nbsp; 1–8 VOWELS</span>
+        <div class="vowel-mini">
+          <span>VOWEL:</span>
+          <button class="v-chip active" data-v="a" title="Key 1">AH</button>
+          <button class="v-chip" data-v="ae" title="Key 2">AE</button>
+          <button class="v-chip" data-v="e" title="Key 3">EH</button>
+          <button class="v-chip" data-v="i" title="Key 4">EE</button>
+          <button class="v-chip" data-v="o" title="Key 5">OH</button>
+          <button class="v-chip" data-v="u" title="Key 6">OO</button>
+          <button class="v-chip" data-v="uh" title="Key 7">UH</button>
+          <button class="v-chip" data-v="er" title="Key 8">ER</button>
+        </div>
+      </div>
+      <div id="piano" class="piano"></div>
+    </section>
+
+    <audio id="backing-audio"></audio>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "Vocal Warmup Scale",
+  "bpm": 100,
+  "events": [
+    { "lyric": "Do",  "vowel": "o", "note": "C4", "dur": 0.75 },
+    { "lyric": "Re",  "vowel": "e", "note": "D4", "dur": 0.75 },
+    { "lyric": "Mi",  "vowel": "i", "note": "E4", "dur": 0.75 },
+    { "lyric": "Fa",  "vowel": "a", "note": "F4", "dur": 0.75 },
+    { "lyric": "Sol", "vowel": "o", "note": "G4", "dur": 0.75 },
+    { "lyric": "La",  "vowel": "a", "note": "A4", "dur": 0.75 },
+    { "lyric": "Ti",  "vowel": "i", "note": "B4", "dur": 0.75 },
+    { "lyric": "Do!", "vowel": "o", "note": "C5", "dur": 1.5 }
+  ]
+}
